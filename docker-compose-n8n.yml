@@ -1,0 +1,28 @@
+services:
+  # 1. Messagerie (Alternative à Slack)
+    mattermost:
+        image: mattermost/mattermost-preview:latest
+        container_name: mattermost
+        ports:
+            - 8065:8065
+        volumes:
+            - ./data/mattermost:/mm/mattermost-data
+        restart: unless-stopped
+
+    # 2. L'Orchestrateur de Workflow
+    n8n:
+        image: n8nio/n8n:latest
+        ports:
+        - 5678:5678
+        volumes:
+        - ./data/n8n_data:/data
+        environment:
+        - N8N_HOST=localhost
+
+    # 3. L'IA Locale
+    ollama:
+        image: ollama/ollama:latest
+        ports:
+            - 11434:11434
+        volumes:
+            - ./data/ollama_data:/data
